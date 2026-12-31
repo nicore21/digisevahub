@@ -167,14 +167,14 @@ function loginPage() {
 function registerPage() {
   return layout("Register", `<div class="wrap"><form class="card" onsubmit="return doRegister(event)">
     <h2>Register Karein</h2>
-    <label>Poora Naam</label><input id="name" required>
+    <label>Poora Naam</label><input id="fullname" required>
     <label>Mobile Number</label><input id="mobile" inputmode="numeric" maxlength="10" required>
     <label>Email (optional)</label><input id="email" type="email">
     <label>Password (kam se kam 6 akshar)</label><input id="password" type="password" minlength="6" required>
     <button class="btn" style="width:100%">Account Banayein</button><p class="msg" id="msg"></p>
     <p class="muted">Account hai? <a href="/login">Login karein</a></p></form></div>
   <script>async function doRegister(e){ e.preventDefault();
-    try{ await api("/api/register",{name:name.value,mobile:mobile.value,email:email.value,password:password.value});
+    try{ await api("/api/register",{name:fullname.value,mobile:mobile.value,email:email.value,password:password.value});
       location.href="/dashboard"; }
     catch(err){ msg.textContent=err.message; } return false; }</script>`, null);
 }

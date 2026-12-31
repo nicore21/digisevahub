@@ -1,0 +1,16 @@
+{
+  "name": "cyberportal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CyberPortal — cyber-cafe services portal on Cloudflare Workers + D1",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create cyberportal-db",
+    "db:schema": "wrangler d1 execute cyberportal-db --remote --file=schema.sql",
+    "db:schema:local": "wrangler d1 execute cyberportal-db --local --file=schema.sql"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}

@@ -1,0 +1,17 @@
+name = "digisevahub"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "digisevahub-db"
+database_id = "0c06c7c4-ddb7-416f-b690-7393362d66ab"
+
+[vars]
+UPI_NAME = "DigiSevaHub"
+# Secrets (set with `wrangler secret put NAME`, never commit values):
+#   ADMIN_PASSWORD  - admin panel password
+#   SESSION_SECRET  - long random string for signing login cookies
+#   UPI_ID          - wallet recharge UPI ID, e.g. yourname@okhdfcbank
+#   API_BASE_URL    - (later) data provider API base URL
+#   API_KEY         - (later) data provider API key

@@ -487,7 +487,7 @@ async function loadAll(){
   const d=await getJson("/api/admin/overview");
   apiStatus.innerHTML="<p>Provider API: <b>"+(d.api.configured?"Configured (key set hai)":"Not configured — API services Coming Soon dikhengi")+"</b></p>"+
     d.api.services.map(s=>'<p>'+esc(s.name)+' — '+(s.enabled?"Enabled":"Disabled")+
-      ' <button class="btn small alt" onclick="toggleApi(\''+s.key+'\','+(!s.enabled)+')">'+(s.enabled?"Disable":"Enable")+"</button></p>").join("");
+      ' <button class="btn small alt" onclick="toggleApi(\\''+s.key+'\\','+(!s.enabled)+')">'+(s.enabled?"Disable":"Enable")+"</button></p>").join("");
   recharges.innerHTML="<table><tr><th>User</th><th>Amount</th><th>UTR</th><th>Date</th><th></th></tr>"+
     d.recharges.map(r=>"<tr><td>"+esc(r.name)+"<br>"+esc(r.mobile)+"</td><td>"+rs(r.amount_paise)+"</td><td>"+esc(r.utr)+"</td><td>"+esc(r.created_at)+
       '</td><td><button class="btn small green" onclick="decideRecharge('+r.id+",'approved')">Approve</button> "+

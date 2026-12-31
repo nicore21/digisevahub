@@ -487,20 +487,20 @@ async function loadAll(){
   const d=await getJson("/api/admin/overview");
   apiStatus.innerHTML="<p>Provider API: <b>"+(d.api.configured?"Configured (key set hai)":"Not configured — API services Coming Soon dikhengi")+"</b></p>"+
     d.api.services.map(s=>'<p>'+esc(s.name)+' — '+(s.enabled?"Enabled":"Disabled")+
-      ' <button class="btn small alt" onclick="toggleApi(\\''+s.key+'\\','+(!s.enabled)+')">'+(s.enabled?"Disable":"Enable")+"</button></p>").join("");
+      ' <button class="btn small alt" onclick="toggleApi(\''+s.key+'\','+(!s.enabled)+')">'+(s.enabled?"Disable":"Enable")+"</button></p>").join("");
   recharges.innerHTML="<table><tr><th>User</th><th>Amount</th><th>UTR</th><th>Date</th><th></th></tr>"+
     d.recharges.map(r=>"<tr><td>"+esc(r.name)+"<br>"+esc(r.mobile)+"</td><td>"+rs(r.amount_paise)+"</td><td>"+esc(r.utr)+"</td><td>"+esc(r.created_at)+
-      '</td><td><button class="btn small green" onclick="decideRecharge('+r.id+",'approved')\\">Approve</button> "+
-      '<button class="btn small danger" onclick="decideRecharge('+r.id+",'rejected')\\">Reject</button></td></tr>").join("")+"</table>";
+      '</td><td><button class="btn small green" onclick="decideRecharge('+r.id+",'approved')">Approve</button> "+
+      '<button class="btn small danger" onclick="decideRecharge('+r.id+",'rejected')">Reject</button></td></tr>").join("")+"</table>";
   orders.innerHTML="<table><tr><th>User</th><th>Service</th><th>Details</th><th>Price</th><th>Status</th><th></th></tr>"+
     d.orders.map(o=>"<tr><td>"+esc(o.name)+"<br>"+esc(o.mobile)+"</td><td>"+esc(o.service_key)+"</td><td>"+esc(o.details_json)+"</td><td>"+rs(o.price_paise)+
       '</td><td><span class="badge '+o.status+'">'+o.status+'</span></td><td>'+
-      ["processing","done","rejected"].map(st=>'<button class="btn small alt" onclick="setOrder('+o.id+",'"+st+"')\\">'+st+"</button>").join(" ")+"</td></tr>").join("")+"</table>";
+      ["processing","done","rejected"].map(st=>'<button class="btn small alt" onclick="setOrder('+o.id+",'"+st+"')">'+st+"</button>").join(" ")+"</td></tr>").join("")+"</table>";
   users.innerHTML="<table><tr><th>Name</th><th>Mobile</th><th>Plan</th><th>Wallet</th><th>Manual Credit/Debit (₹)</th></tr>"+
     d.users.map(u=>"<tr><td>"+esc(u.name)+"</td><td>"+esc(u.mobile)+"</td><td>"+esc(u.plan)+"</td><td>"+rs(u.wallet_paise)+
       '</td><td><input id="amt_'+u.id+'" type="number" style="width:110px;display:inline"> '+
-      '<button class="btn small green" onclick="adjust('+u.id+",'credit')\\">Credit</button> "+
-      '<button class="btn small danger" onclick="adjust('+u.id+",'debit')\\">Debit</button></td></tr>").join("")+"</table>";
+      '<button class="btn small green" onclick="adjust('+u.id+",'credit')">Credit</button> "+
+      '<button class="btn small danger" onclick="adjust('+u.id+",'debit')">Debit</button></td></tr>").join("")+"</table>";
 }
 async function decideRecharge(id,status){ await api("/api/admin/recharges/"+id,{status}); loadAll(); }
 async function setOrder(id,status){ await api("/api/admin/orders/"+id,{status}); loadAll(); }
